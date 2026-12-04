@@ -10,8 +10,8 @@
 /* Hallmark · dismissed render · the render tier has no puppeteer-core here; screenshots were taken with Playwright at localhost (.hallmark/after) */
 /* Hallmark · sweep · Floor 0 FAIL · Reflex 0 · finish-review: inline with design-review (no subagent), 3 fixed: the muted line on the veil 3.81 to 4.64:1 (the veil's light centre widened), the hero text under a clear header without the scene (the header darkens as the mark slides under it), the hero overflowing 375x667 and 360x740 (short-screen steps) · CLS 0 · CSP 0 violations · console clean */
 /* 18.11.2026 · rebrand: the new logo (white marble, deep green, gold) is the whole first screen; the palette moves from the old blue to its green and gold; the book-opening scene is retired with the old SVG mark */
-@import url("./tokens.css?v=20261119c");
-@import url("./base.css?v=20261119c");
+@import url("./tokens.css?v=20261204b");
+@import url("./base.css?v=20261204b");
 
 /* ---------- Fonts (local, /fonts, all OFL) ---------- */
 /* The Badr Book pair: Literata for heads and text (opsz 7 to 72, wght 200 to 900), Manrope for the controls and small labels (wght 200 to 800) */
@@ -336,7 +336,7 @@ p:last-child { margin-bottom: 0; }
 
 .hero {
   /* the emblem's width: most of a phone's width, held by the screen's height so the text and the button fit under it */
-  --logo: min(80vw, calc((100svh - 17rem) * 0.783), 440px);
+  --logo: min(80vw, calc((100svh - 21rem) * 0.783), 400px);
   position: relative;
   display: grid;
   place-items: center;
@@ -361,11 +361,11 @@ p:last-child { margin-bottom: 0; }
   object-fit: cover;
   object-position: 40% 30%;
 }
-/* the blue laid over the photo, even across the screen so the teacher in white shows through */
+/* the sharp photo under a light blue veil: the teacher reads, the centre is a little darker so the cream letters and the line stay legible */
 .hero-veil {
   background:
-    linear-gradient(oklch(22% 0.06 254 / 0.5), oklch(22% 0.06 254 / 0.5)),
-    radial-gradient(ellipse 70% 75% at 50% 48%, oklch(26% 0.07 254 / 0.22), oklch(18% 0.05 254 / 0.38));
+    radial-gradient(ellipse 38% 55% at 50% 50%, oklch(16% 0.05 254 / 0.5), oklch(16% 0.05 254 / 0) 100%),
+    linear-gradient(oklch(18% 0.05 254 / 0.42), oklch(18% 0.05 254 / 0.42));
 }
 
 .hero-inner {
@@ -381,18 +381,19 @@ p:last-child { margin-bottom: 0; }
 .hero-logo {
   width: var(--logo);
   height: auto;
-  aspect-ratio: 881 / 1125;
-  /* the emblem with its green letters turned cream for the blue (emblem-light-*), the gold unchanged; no glow */
+  aspect-ratio: 1320 / 1686;
+  /* the emblem with its green letters turned cream for the blue, the gold unchanged; no glow.
+     emblem-light-*.webp are rendered from the traced vector emblem-light.svg, so the edges stay sharp on 3x phone screens */
 }
 
 .hero-about {
   max-width: 32rem;
+  text-shadow: 0 1px 14px oklch(14% 0.04 252 / 0.85);
   margin-top: var(--space-lg);
   font-size: var(--text-lead);
   line-height: 1.5;
   color: var(--color-on-night);
   text-wrap: balance;
-  text-shadow: 0 1px 12px oklch(18% 0.04 252 / 0.6);
 }
 
 /* the green of the calligraphy, a button for the light pages (the hero's own action is the gold one) */
@@ -433,8 +434,11 @@ p:last-child { margin-bottom: 0; }
   .hero-about { font-size: var(--text-md); }
   .btn.hero-cta { width: min(100%, 22rem); justify-content: space-between; padding-left: var(--space-md); white-space: normal; text-align: left; }
 }
+@media (min-width: 48rem) {
+  .hero-about { max-width: 46rem; }
+}
 @media (max-height: 44rem) {
-  .hero { --logo: min(80vw, calc((100svh - 15.5rem) * 0.783), 440px); }
+  .hero { --logo: min(80vw, calc((100svh - 19rem) * 0.783), 400px); }
   .hero-about { margin-top: var(--space-md); font-size: 1rem; line-height: 1.45; }
   .btn.hero-cta { margin-top: var(--space-md); min-height: 54px; }
   .hero-cta-arrow { width: 42px; height: 42px; }
